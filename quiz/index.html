@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your Execution Path · Spiritual Business Skool</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#10172e;
+    --bg-2:#161e3a;
+    --bg-3:#0a1024;
+    --ink:#f5f0ff;
+    --ink-soft:rgba(245,240,255,0.72);
+    --ink-faint:rgba(245,240,255,0.5);
+    --pink:#ff6bc1;
+    --purple:#b26bff;
+    --cyan:#6bd5ff;
+    --mint:#8effd5;
+    --lime:#d4ff00;
+    --holo:linear-gradient(135deg,#c78fff 0%,#ff8ad1 50%,#8effd5 100%);
+    --holo-2:linear-gradient(135deg,#ff6bc1,#b26bff,#6bd5ff);
+    --card:rgba(255,255,255,0.04);
+    --card-hover:rgba(255,255,255,0.07);
+    --border:rgba(178,107,255,0.22);
+    --border-strong:rgba(178,107,255,0.45);
+  }
+  html,body{height:100%}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,107,193,0.18) 0%, transparent 45%),
+      radial-gradient(ellipse at 80% 15%, rgba(107,213,255,0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 90%, rgba(178,107,255,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 80%, rgba(107,140,255,0.12) 0%, transparent 45%);
+    pointer-events:none;
+    z-index:0;
+    animation:aurora 20s ease-in-out infinite alternate;
+  }
+  @keyframes aurora{
+    0%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(-10px,15px) scale(1.05)}
+    100%{transform:translate(10px,-10px) scale(1)}
+  }
+
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(178,107,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(178,107,255,0.04) 1px, transparent 1px);
+    background-size:60px 60px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    background:#fff;
+    border-radius:50%;
+    box-shadow:0 0 6px 1px rgba(255,255,255,0.9);
+    animation:twinkle 4s ease-in-out infinite;
+  }
+  .star.lg{width:3px;height:3px;box-shadow:0 0 10px 2px rgba(255,200,255,0.9)}
+  .star.pink{background:#ff6bc1;box-shadow:0 0 8px 2px rgba(255,107,193,0.8)}
+  .star.cyan{background:#6bd5ff;box-shadow:0 0 8px 2px rgba(107,213,255,0.8)}
+  @keyframes twinkle{
+    0%,100%{opacity:0.2;transform:scale(0.8)}
+    50%{opacity:1;transform:scale(1.3)}
+  }
+
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:720px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .brand-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:32px;
+  }
+  .brand-sparkle{
+    font-size:16px;
+    background:var(--holo);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%,100%{filter:hue-rotate(0deg) brightness(1)}
+    50%{filter:hue-rotate(30deg) brightness(1.2)}
+  }
+  .brand-txt{
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  .progress-outer{
+    margin-bottom:40px;
+    display:none;
+  }
+  .progress-outer.show{display:block}
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .progress-bar{
+    height:4px;
+    background:rgba(255,255,255,0.06);
+    border-radius:100px;
+    overflow:hidden;
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--holo);
+    border-radius:100px;
+    transition:width .5s cubic-bezier(.34,1.56,.64,1);
+    box-shadow:0 0 12px rgba(178,107,255,0.6);
+  }
+
+  .screen{display:none;animation:fadeIn .5s ease-out}
+  .screen.active{display:block}
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .intro-eyebrow{
+    font-family:'DM Mono',monospace;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    text-align:center;
+    margin-bottom:16px;
+    background:var(--holo);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    font-weight:500;
+  }
+  .intro-title{
+    font-family:'Poppins',sans-serif;
+    font-weight:900;
+    font-size:clamp(32px,5.5vw,52px);
+    text-align:center;
+    line-height:1.1;
+    margin-bottom:18px;
+    letter-spacing:-0.5px;
+  }
+  .intro-title em{
+    font-style:italic;
+    background:var(--holo);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .intro-sub{
+    text-align:center;
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin:0 auto 36px;
+  }
+  .intro-meta{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+  }
+  .intro-meta-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    padding:8px 14px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:100px;
+  }
+  .intro-meta-item span{
+    color:var(--pink);
+    font-size:12px;
+  }
+  .intro-cta{
+    display:block;
+    width:100%;
+    max-width:320px;
+    margin:0 auto;
+    padding:18px 32px;
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:0.5px;
+    color:#fff;
+    background:var(--holo);
+    border:none;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .3s;
+    box-shadow:0 8px 32px rgba(178,107,255,0.4),inset 0 1px 0 rgba(255,255,255,0.3);
+    position:relative;
+    overflow:hidden;
+  }
+  .intro-cta::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+    pointer-events:none;
+  }
+  .intro-cta:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 40px rgba(178,107,255,0.55),inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  .q-num{
+    font-family:'DM Mono',monospace;
+    font-size:11px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--pink);
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .q-title{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:clamp(24px,4vw,34px);
+    line-height:1.25;
+    margin-bottom:32px;
+    letter-spacing:-0.3px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:32px;
+  }
+  .option{
+    padding:20px 22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    cursor:pointer;
+    transition:all .2s;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-align:left;
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.5;
+    position:relative;
+    overflow:hidden;
+  }
+  .option::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:var(--holo);
+    opacity:0;
+    transition:opacity .2s;
+    pointer-events:none;
+  }
+  .option:hover{
+    background:var(--card-hover);
+    border-color:var(--border-strong);
+    transform:translateX(4px);
+  }
+  .option.selected{
+    border-color:transparent;
+    background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--holo) border-box;
+    border:1.5px solid transparent;
+    box-shadow:0 8px 32px rgba(178,107,255,0.25);
+  }
+  .option-dot{
+    width:22px;
+    height:22px;
+    min-width:22px;
+    border-radius:50%;
+    border:2px solid rgba(178,107,255,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all .2s;
+    flex-shrink:0;
+  }
+  .option.selected .option-dot{
+    border-color:transparent;
+    background:var(--holo);
+    box-shadow:0 0 12px rgba(255,107,193,0.6);
+  }
+  .option.selected .option-dot::after{
+    content:'';
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#fff;
+  }
+  .option-text{flex:1;position:relative;z-index:1}
+
+  .nav-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .btn-back{
+    background:none;
+    border:1px solid var(--border);
+    color:var(--ink-soft);
+    padding:14px 26px;
+    border-radius:100px;
+    font-family:'Nunito',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-back:hover:not(:disabled){
+    border-color:var(--border-strong);
+    color:var(--ink);
+  }
+  .btn-back:disabled{
+    opacity:0.3;
+    cursor:not-allowed;
+  }
+  .btn-next{
+    padding:14px 32px;
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    font-size:14px;
+    color:#fff;
+    background:var(--holo);
+    border:none;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .3s;
+    box-shadow:0 6px 24px rgba(178,107,255,0.35);
+    letter-spacing:0.3px;
+  }
+  .btn-next:hover:not(:disabled){
+    transform:translateY(-1px);
+    box-shadow:0 10px 32px rgba(178,107,255,0.5);
+  }
+  .btn-next:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+    box-shadow:none;
+  }
+
+  .result-eyebrow{
+    font-family:'DM Mono',monospace;
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    text-align:center;
+    margin-bottom:12px;
+    color:var(--ink-faint);
+  }
+  .result-hero{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .result-label{
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--pink);
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .result-title{
+    font-family:'Poppins',sans-serif;
+    font-weight:900;
+    font-size:clamp(32px,5vw,46px);
+    line-height:1.1;
+    margin-bottom:20px;
+    background:var(--holo);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing:-0.5px;
+  }
+  .result-desc{
+    font-size:16px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin:0 auto 28px;
+  }
+
+  .section-hdr{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+    margin-top:32px;
+  }
+  .section-ico{
+    width:28px;height:28px;
+    border-radius:50%;
+    background:rgba(178,107,255,0.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+  }
+  .section-lbl{
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--purple);
+    font-weight:500;
+  }
+
+  .why-list{
+    list-style:none;
+    margin-bottom:8px;
+  }
+  .why-item{
+    padding:14px 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    display:flex;
+    gap:12px;
+  }
+  .why-spark{
+    color:var(--pink);
+    flex-shrink:0;
+  }
+
+  .resource-card{
+    padding:22px;
+    background:linear-gradient(135deg,rgba(178,107,255,0.08),rgba(107,213,255,0.05));
+    border:1px solid var(--border-strong);
+    border-radius:16px;
+    margin-bottom:14px;
+    position:relative;
+    overflow:hidden;
+  }
+  .resource-card.primary{
+    border:1.5px solid transparent;
+    background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--holo) border-box;
+    box-shadow:0 12px 40px rgba(178,107,255,0.2);
+  }
+  .resource-card.primary::before{
+    content:'';
+    position:absolute;
+    top:-30px;
+    right:-30px;
+    width:120px;
+    height:120px;
+    background:radial-gradient(circle,rgba(255,107,193,0.15),transparent 70%);
+    pointer-events:none;
+  }
+  .resource-tag-row{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .resource-tag{
+    display:inline-block;
+    font-family:'DM Mono',monospace;
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:100px;
+    background:rgba(255,107,193,0.15);
+    color:var(--pink);
+    font-weight:500;
+  }
+  .resource-card.primary .resource-tag{
+    background:var(--holo);
+    color:#fff;
+  }
+  .resource-where{
+    font-family:'DM Mono',monospace;
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:100px;
+    font-weight:600;
+    background:rgba(142,255,213,0.12);
+    color:var(--mint);
+  }
+  .resource-name{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    margin-bottom:8px;
+    line-height:1.25;
+  }
+  .resource-desc{
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+
+  .next-note{
+    margin-top:18px;
+    padding:16px 18px;
+    border-radius:14px;
+    background:rgba(107,213,255,0.06);
+    border:1px dashed rgba(107,213,255,0.3);
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .next-note strong{color:var(--cyan)}
+
+  .result-cta-row{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .result-cta{
+    display:block;
+    width:100%;
+    padding:18px 28px;
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    color:#fff;
+    background:var(--holo);
+    border:none;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .3s;
+    box-shadow:0 8px 32px rgba(178,107,255,0.4),inset 0 1px 0 rgba(255,255,255,0.25);
+    text-align:center;
+    text-decoration:none;
+    letter-spacing:0.3px;
+  }
+  .result-cta:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 40px rgba(178,107,255,0.55),inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .result-retake{
+    background:none;
+    border:1px solid var(--border);
+    color:var(--ink-soft);
+    padding:14px 28px;
+    border-radius:100px;
+    font-family:'Nunito',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .result-retake:hover{
+    border-color:var(--border-strong);
+    color:var(--ink);
+  }
+  .result-subtitle{
+    font-family:'DM Mono',monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+    margin-top:-8px;
+    opacity:0.85;
+  }
+  .result-copy{
+    padding:16px 28px;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink);
+    background:rgba(255,255,255,0.08);
+    border:1.5px solid var(--border-strong);
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .2s;
+    letter-spacing:0.2px;
+  }
+  .result-copy:hover{
+    background:rgba(255,255,255,0.14);
+    transform:translateY(-1px);
+    box-shadow:0 6px 20px rgba(178,107,255,0.2);
+  }
+  .copy-toast{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:linear-gradient(135deg,#9b6dc8 0%,#e8829e 100%);
+    color:#fff;
+    padding:14px 24px;
+    border-radius:100px;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.3px;
+    box-shadow:0 12px 36px rgba(155,109,200,0.45);
+    opacity:0;
+    pointer-events:none;
+    transition:all .4s cubic-bezier(.34,1.56,.64,1);
+    z-index:100;
+    max-width:90vw;
+    text-align:center;
+  }
+  .copy-toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  .foot{
+    margin-top:auto;
+    padding-top:40px;
+    text-align:center;
+  }
+  .foot-brand{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .foot-brand em{
+    font-style:italic;
+    background:var(--holo);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .foot-sub{
+    font-family:'DM Mono',monospace;
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  @media(max-width:640px){
+    .wrap{padding:32px 18px 60px}
+    .option{padding:16px 18px;font-size:14px}
+    .nav-row{flex-direction:column-reverse;gap:10px}
+    .btn-back,.btn-next{width:100%}
+    .intro-meta{gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+
+  <div class="brand-row">
+    <span class="brand-sparkle">✦</span>
+    <span class="brand-txt">Spiritual Business Skool</span>
+    <span class="brand-sparkle">✦</span>
+  </div>
+
+  <div class="progress-outer" id="progress-outer">
+    <div class="progress-label">
+      <span id="progress-step">Question 1 of 6</span>
+      <span id="progress-pct">17%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:17%"></div>
+    </div>
+  </div>
+
+  <!-- Intro Screen -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-eyebrow">✦ Your Start Here Diagnostic ✦</div>
+    <h1 class="intro-title">Choose Your<br><em>Execution Path</em></h1>
+    <p class="intro-sub">Six questions. One personalized path. Instead of drowning in every classroom inside Spiritual Business Skool, you'll leave with the ONE thing to do first, based on where you actually are, what you actually want to sell, and how you're actually wired.</p>
+    <div class="intro-meta">
+      <div class="intro-meta-item"><span>◷</span>Takes 4 minutes</div>
+      <div class="intro-meta-item"><span>✦</span>6 questions</div>
+      <div class="intro-meta-item"><span>◈</span>Custom path</div>
+    </div>
+    <button class="intro-cta" onclick="startQuiz()">Start the Diagnostic →</button>
+  </div>
+
+  <div id="q-container"></div>
+
+  <!-- Results Screen -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero">
+      <div class="result-label">You Are</div>
+      <h1 class="result-title" id="result-title"></h1>
+      <div class="result-subtitle" id="result-subtitle"></div>
+      <p class="result-desc" id="result-desc"></p>
+    </div>
+
+    <div class="section-hdr">
+      <div class="section-ico">💎</div>
+      <div class="section-lbl">Why this path fits you</div>
+    </div>
+    <ul class="why-list" id="why-list"></ul>
+
+    <div class="section-hdr">
+      <div class="section-ico">✦</div>
+      <div class="section-lbl">Start here</div>
+    </div>
+    <div id="primary-resource"></div>
+    <div class="next-note" id="next-note"></div>
+
+    <div class="section-hdr">
+      <div class="section-ico">◈</div>
+      <div class="section-lbl">Supporting resource</div>
+    </div>
+    <div id="secondary-resource"></div>
+
+    <div class="result-cta-row">
+      <a class="result-cta" href="https://www.skool.com/amanda" target="_blank">Go to Spiritual Business Skool →</a>
+      <button class="result-copy" id="btn-copy-result" onclick="copyResult()">📋 Copy My Result</button>
+      <button class="result-retake" onclick="resetQuiz()">← Retake the quiz</button>
+    </div>
+    <div class="copy-toast" id="copy-toast">✦ Copied. Paste into your Day 3 Shiny Object prompt inside the Start Here mini course.</div>
+  </div>
+
+  <div class="foot">
+    <div class="foot-brand">✦ Spiritual Business <em>Skool</em> ✦</div>
+    <div class="foot-sub">The Woo · The Workflow</div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   QUIZ DATA — updated for the current classroom lineup.
+   No pricing, no tier names anywhere in this file.
+
+   Primary paths (archetypes) → the classroom they open:
+     FB = The Foundation Builder → Launch Your Spiritual Skool Biz in 7 Days
+     AR = The Architect         → Claude Community Maxxing
+     LH = The Lighthouse        → Visibility by Design Challenge
+     CL = The Closer            → Binge Bank
+     AL = The Alchemist         → AI Marketing Treasure Chest
+     HS = The Host              → Create Your Own Infinite Challenge
+     AM = The Amplifier         → Ads By Design
+
+   Supporting resources (flags):
+     ALIGN    = Human Design x Kabbalah for Business + CEO Oracle GPT
+     SYSTEM   = AI DM Assistant & Growth Lab
+     POSITION = Skool Glow Up Gem Jar + Find Your Online Persona
+     CONVERT  = 5 Day Client Challenge
+     EYES     = 60-Minute 1:1 Strategy Audit
+     TOOLS    = Premium Skills Treasure Chest + Q&A Replay Vault
+============================================================ */
+
+const questions = [
+  {
+    q: "Where are you with your Skool community right now?",
+    opts: [
+      { t: "I don't have one yet",                                w: { FB: 4 } },
+      { t: "It's set up but it's quiet",                          w: { LH: 3, HS: 1 } },
+      { t: "I have members but engagement is low",                w: { HS: 3, POSITION: 2 } },
+      { t: "It's active and I'm ready to scale it",               w: { AM: 2, HS: 1, EYES: 3, TOOLS: 2 } }
+    ]
+  },
+  {
+    q: "What do you actually want to sell in the next 90 days?",
+    opts: [
+      { t: "A recurring membership",                              w: { HS: 3, LH: 1 } },
+      { t: "High-ticket 1:1 or done-with-you",                    w: { CL: 4, CONVERT: 2 } },
+      { t: "Mini offers and digital products",                    w: { AL: 3, AR: 1 } },
+      { t: "An AI product I haven't built yet (or I'm still figuring it out)", w: { AR: 4, FB: 1 } }
+    ]
+  },
+  {
+    q: "What's the bottleneck that's actually stopping you?",
+    opts: [
+      { t: "Nobody knows I exist. I need eyeballs",               w: { LH: 4 } },
+      { t: "People see me but don't buy. I need a better offer",  w: { CL: 2, AL: 2, EYES: 2 } },
+      { t: "I don't have the foundation built yet",               w: { FB: 3, AR: 1 } },
+      { t: "I'm doing all the things and nothing feels aligned",  w: { ALIGN: 4 } }
+    ]
+  },
+  {
+    q: "How are people finding you right now?",
+    opts: [
+      { t: "Organic content, and it's actually working",          w: { LH: 1, AM: 2, TOOLS: 2 } },
+      { t: "Mostly word of mouth and my DMs",                     w: { SYSTEM: 3, CL: 1 } },
+      { t: "Skool's discovery and Growth Boost are sending people my way", w: { POSITION: 3, HS: 1 } },
+      { t: "Honestly, they're not. I'm starting from scratch",    w: { FB: 2, LH: 2 } }
+    ]
+  },
+  {
+    q: "How do you feel about showing up on content?",
+    opts: [
+      { t: "I love it, I just need a repeatable system",          w: { LH: 2, SYSTEM: 1 } },
+      { t: "I'll do it, but I need it to be efficient",           w: { AL: 1, SYSTEM: 2, TOOLS: 2 } },
+      { t: "I'd rather pay for traffic than post every day",      w: { AM: 4 } },
+      { t: "I want to show up in a way that actually feels like me", w: { ALIGN: 4 } }
+    ]
+  },
+  {
+    q: "If you could only pick ONE win in the next 30 days, it would be:",
+    opts: [
+      { t: "My first (or next) paying member inside my Skool",    w: { HS: 2, LH: 2 } },
+      { t: "My next high-ticket client signed",                   w: { CL: 3, CONVERT: 3 } },
+      { t: "A finished offer or asset I can actually sell",       w: { AL: 3, AR: 1 } },
+      { t: "Finally having my foundation set up and ready to grow", w: { FB: 3 } }
+    ]
+  }
+];
+
+/* ============================================================
+   PRIMARY PATH DEFINITIONS
+============================================================ */
+
+const paths = {
+  FB: {
+    name: "The Foundation Builder",
+    subtitle: "The Build-From-Scratch Path",
+    desc: "You don't have your Skool set up yet, or the foundation feels wobbly enough that everything you build on top of it wobbles too. Seven days, a clear order of operations, and you go from no community to launched. You're not behind. You're at the beginning, which is the only place anyone has ever started.",
+    why: [
+      "7 days from zero to launched. Specific, sequenced, ship-able, not another vague 'build your business' course.",
+      "You're getting your foundation built rather than getting thrown straight into content for a community that doesn't exist yet.",
+      "Templates are included for every step, so you're customizing instead of staring at a blank page."
+    ],
+    resource: {
+      tag: "7-day challenge",
+      where: "Classroom",
+      name: "Launch Your Spiritual Skool Biz in 7 Days",
+      desc: "A 7-day step-by-step launch system that takes you from no Skool (or a quiet one you want to relaunch) to a community that's live, set up, and ready to fill. It walks you through exactly what to do each day, with templates for the parts that usually stall people."
+    },
+    next: "Once your Skool is live, the <strong>Visibility by Design Challenge</strong> is your natural next move. Launch, then fill."
+  },
+  AR: {
+    name: "The Architect",
+    subtitle: "The Build-The-Offer Path",
+    desc: "You want to sell something you haven't made yet, or you're still deciding what it even is. You don't need more theory, you need to go end to end on one thing and come out the other side with something real. Ninety minutes, start to finish, ideate to promote.",
+    why: [
+      "You're stuck at 'what do I actually sell', which is a build problem, not a marketing problem. Nothing downstream works until this is answered.",
+      "Claude Community Maxxing is the full arc in one sitting: ideate it, create it, deliver it, promote it. You're not left holding a strategy and no asset.",
+      "Once you've built one, the pattern repeats. This is the skill, not the single product."
+    ],
+    resource: {
+      tag: "90-minute workshop",
+      where: "Classroom",
+      name: "Claude Community Maxxing",
+      desc: "The big-picture overview of exactly how to ideate, create, deliver and promote your first or next AI digital product using Claude. 90 minutes, start to finish. This is the one Amanda built after validating her positioning with ads, because what people kept asking for was Claude for communities."
+    },
+    next: "Once your offer exists, come back and take this quiz again. Your bottleneck will have moved, and your path should move with it."
+  },
+  LH: {
+    name: "The Lighthouse",
+    subtitle: "The Visibility by Design Path",
+    desc: "You already have (or are close to having) the foundation. What you need now is sustainable, soul-aligned visibility that actually fills your community. No hustle, no burnout, no generic content hamster wheel. You become the role model, and you play the same game you're asking your members to play.",
+    why: [
+      "Your bottleneck is being seen, not convincing. VBD is built to solve exactly that across every channel you're on.",
+      "It's a daily habit, not a launch you recover from. You don't rise to your goals, you fall to the level of your systems.",
+      "Day 1 has you pull your Visibility by Design Report, so the whole 28 days is shaped around how you're actually wired to show up."
+    ],
+    resource: {
+      tag: "28-day challenge",
+      where: "Classroom",
+      name: "Visibility by Design Challenge",
+      desc: "28 days of daily marketing and visibility so you can make sales in alignment with your design. Covers Instagram, YouTube, TikTok and Skool, with a pile of artifacts and resources inside to make each day faster. Submit your tracker every day and you're entered to win."
+    },
+    next: "Submit your tracker daily. It's the accountability mechanism, and it's also how you get entered in the contest."
+  },
+  CL: {
+    name: "The Closer",
+    subtitle: "The High-Ticket Path",
+    desc: "You want high-ticket clients, not a thousand-person audience. But before anyone books, they need to understand the offer, trust your voice, and have their objections answered before they ever get on a call with you. That's what your Binge Bank does, and it's the thing most people selling high ticket are missing.",
+    why: [
+      "13 prompts, about 30 minutes, and you walk out with a high-ticket one-page offer document you can actually use.",
+      "Then you map that document into a 5-part video sales letter: the first five videos in your community and on your YouTube channel that pre-sell the offer and pre-answer objections.",
+      "It means your sales conversations start warm. You're not convincing on the call, you're confirming."
+    ],
+    resource: {
+      tag: "13 prompts",
+      where: "Classroom",
+      name: "Binge Bank",
+      desc: "A series of prompts that walk you through creating your high-ticket one-page offer document, then turning that document and the conversation behind it into your 5-part video sales letter. Those five videos live in your community and on your YouTube channel, pre-selling your offer and moving people toward booking a call."
+    },
+    next: "When the Binge Bank is built and you're ready to convert, the <strong>5 Day Client Challenge</strong> is the finite challenge that signs them."
+  },
+  AL: {
+    name: "The Alchemist",
+    subtitle: "The Plug-and-Play Tools Path",
+    desc: "You don't need more strategy, you need finished, branded, ready-to-use assets you can deploy this week. Lead magnets, client tools, mini offers, classroom content. Your leverage point is speed-to-asset, and the Treasure Chest is built for exactly that.",
+    why: [
+      "You want to ship finished things fast, not sit in planning for another month.",
+      "Mini offers and digital products are your sweet spot, and the Treasure Chest gives you 36+ plug-and-play artifacts and skills you can brand as your own.",
+      "These are the single best thing Amanda has used to grow her own community, because they get you cheaper signups than almost anything else."
+    ],
+    resource: {
+      tag: "36+ artifacts",
+      where: "Classroom",
+      name: "AI Marketing Treasure Chest",
+      desc: "36+ done-for-you interactive artifacts and skills you can host inside your own Skool, use on yourself, use with clients, or run as lead magnets and mini offers. Each one has its own module with a tutorial. Don't download all 36 at once. Install one, promote it, master it, then add the next."
+    },
+    next: "One artifact solves one clear problem for one specific person. That specificity is the whole reason it converts."
+  },
+  HS: {
+    name: "The Host",
+    subtitle: "The Membership Growth Path",
+    desc: "You're selling a membership, which means you're not just selling someone on joining. You're selling them on taking the action that gets them a result, month after month. That's an infinite game, and it needs an infinite mechanism. Build it once and it keeps working.",
+    why: [
+      "A membership is a monthly bill, so you have to consistently help people move toward where they want to go, not just get them in the door.",
+      "You create the infinite challenge once. It keeps adding value, acts as a re-engagement mechanism, and makes your message actually land.",
+      "You're not building a new challenge every month. That's the whole beauty of it."
+    ],
+    resource: {
+      tag: "Build once, runs forever",
+      where: "Classroom",
+      name: "Create Your Own Infinite Challenge",
+      desc: "The best in-Skool way to grow a membership. It walks you through the infinite challenge you can run inside your own community, one you build a single time that keeps onboarding, re-engaging, and delivering results on repeat."
+    },
+    next: "Pair it with the <strong>Visibility by Design Challenge</strong>. The infinite challenge retains them, visibility is what fills it."
+  },
+  AM: {
+    name: "The Amplifier",
+    subtitle: "The Paid Traffic Path",
+    desc: "You have an offer that works and a community that's alive. You're past the point where the constraint is 'what do I sell' and squarely at 'how do I get more of the right people in front of it, every single day, without posting my way there.' That's a paid traffic problem, and it has a paid traffic answer.",
+    why: [
+      "You'd rather buy qualified attention than manufacture it daily, and at your stage that's the correct trade.",
+      "Ads work when the offer already converts. Yours does, so you're not paying to find out whether it does.",
+      "Daily qualified traffic to your offers means your growth stops depending on whether you felt like posting."
+    ],
+    resource: {
+      tag: "Paid traffic system",
+      where: "Classroom",
+      name: "Ads By Design",
+      desc: "For when you're ready to start sending paid, qualified traffic to your offers daily. This is the system behind how Amanda gets more than half her own growth from paid social."
+    },
+    next: "Ads amplify what already works. If your offer isn't converting organically yet, fix that first, then come back here."
+  }
+};
+
+/* ============================================================
+   SUPPORTING RESOURCE DEFINITIONS
+============================================================ */
+
+const secondaries = {
+  ALIGN: {
+    tag: "Alignment layer",
+    where: "Classroom",
+    name: "Human Design x Kabbalah for Business + CEO Oracle GPT",
+    desc: "Every Human Design and Kabbalistic astrology resource in one place: videos, templates, trainings, workbooks. And CEO Oracle GPT, where you plug in your full chart and get personalized, real-time business strategy on every decision. Because strategy without alignment is just hustle in a prettier outfit, and it burns you out the same way."
+  },
+  SYSTEM: {
+    tag: "Execution layer",
+    where: "Bonus resource",
+    name: "AI DM Assistant & Growth Lab",
+    desc: "A custom GPT trained on the sales trainings, frameworks and language that have actually worked. You tell it what the person said, and it gives you one to three options for what to say next to qualify them and move them toward a call, if they're qualified. If you're selling high ticket, you're spending time in the DMs. This is how you spend less of it."
+  },
+  POSITION: {
+    tag: "Positioning layer",
+    where: "Classroom",
+    name: "Skool Glow Up Gem Jar + Find Your Online Persona",
+    desc: "All the Skool templates, trainings and resources for engagement and positioning, and for maximizing your chances with Growth Boost. Skool is literally running ads to grow our communities, but for that to pop off for you, your positioning has to be nailed. Find Your Online Persona uses your Human Design to pin down what your audience actually wants to hear from you and how you shine."
+  },
+  CONVERT: {
+    tag: "Conversion engine",
+    where: "Classroom",
+    name: "5 Day Client Challenge",
+    desc: "A finite challenge with a clear beginning, middle and end that solves one specific problem and reveals the next level of problems your high-ticket offer solves. Includes a custom GPT and all the templates. Instead of a sales call or a webinar, you're getting paid to serve someone deeply over five days, which positions you as the teacher and guide before you ever make an offer."
+  },
+  EYES: {
+    tag: "Outside perspective",
+    where: "Book a call",
+    name: "60-Minute 1:1 Strategy Audit",
+    desc: "For when you want someone to look over everything you're doing and tell you the next one to three steps to hit your next level of scale. You walk away with your own custom strategy audit document with everything mapped out. Amanda only does a couple of these every couple of weeks and they go deep."
+  },
+  TOOLS: {
+    tag: "Leverage layer",
+    where: "Classroom",
+    name: "Premium Skills Treasure Chest + Q&A Replay Vault",
+    desc: "Skills, artifacts, templates, build-your-own tools, trackers and dashboards, all in one place. Plus the Q&A Replay Vault, where you submit your question and watch it answered on the call, with every replay stored for you. This is the leverage layer for when you're already executing and want to execute faster."
+  }
+};
+
+/* Tie-break order when two supporting flags score the same */
+const SECONDARY_ORDER = ['ALIGN','CONVERT','POSITION','SYSTEM','EYES','TOOLS'];
+const PRIMARY_ORDER   = ['FB','AR','LH','CL','AL','HS','AM'];
+
+/* ============================================================
+   STATE
+============================================================ */
+
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+
+/* ============================================================
+   STAR FIELD
+============================================================ */
+
+function makeStars(){
+  const container = document.getElementById('stars');
+  const count = 60;
+  const variants = ['','lg','pink','cyan'];
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className = 'star ' + variants[Math.floor(Math.random()*variants.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.animationDelay = Math.random()*4 + 's';
+    s.style.animationDuration = (3 + Math.random()*3) + 's';
+    container.appendChild(s);
+  }
+}
+makeStars();
+
+/* ============================================================
+   QUIZ FLOW
+============================================================ */
+
+function startQuiz(){
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('progress-outer').classList.add('show');
+  renderQuestion(0);
+}
+
+function renderQuestion(idx){
+  currentQ = idx;
+  const q = questions[idx];
+  const container = document.getElementById('q-container');
+
+  container.innerHTML = '';
+
+  const screen = document.createElement('div');
+  screen.className = 'screen active';
+  screen.id = 'screen-q' + idx;
+
+  screen.innerHTML = `
+    <div class="q-num">Question ${idx+1}</div>
+    <h2 class="q-title">${q.q}</h2>
+    <div class="options" id="opts-${idx}">
+      ${q.opts.map((o,i)=>`
+        <button class="option ${answers[idx]===i?'selected':''}" data-i="${i}">
+          <div class="option-dot"></div>
+          <div class="option-text">${o.t}</div>
+        </button>
+      `).join('')}
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" ${idx===0?'disabled':''} onclick="goBack()">← Back</button>
+      <button class="btn-next" id="btn-next-${idx}" ${answers[idx]===null?'disabled':''} onclick="goNext()">
+        ${idx===questions.length-1?'See My Path ✦':'Next →'}
+      </button>
+    </div>
+  `;
+  container.appendChild(screen);
+
+  document.querySelectorAll(`#opts-${idx} .option`).forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const i = parseInt(btn.getAttribute('data-i'));
+      answers[idx] = i;
+      document.querySelectorAll(`#opts-${idx} .option`).forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById(`btn-next-${idx}`).disabled = false;
+    });
+  });
+
+  updateProgress(idx);
+}
+
+function updateProgress(idx){
+  const pct = Math.round(((idx+1)/questions.length)*100);
+  document.getElementById('progress-step').textContent = `Question ${idx+1} of ${questions.length}`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function goNext(){
+  if(answers[currentQ]===null) return;
+  if(currentQ < questions.length-1){
+    renderQuestion(currentQ+1);
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    showResult();
+  }
+}
+
+function goBack(){
+  if(currentQ>0){
+    renderQuestion(currentQ-1);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+/* ============================================================
+   SCORING
+============================================================ */
+
+function calculateResult(){
+  const scores = {};
+  PRIMARY_ORDER.forEach(k => scores[k] = 0);
+  SECONDARY_ORDER.forEach(k => scores[k] = 0);
+
+  answers.forEach((ansIdx, qIdx)=>{
+    if(ansIdx===null) return;
+    const w = questions[qIdx].opts[ansIdx].w;
+    Object.keys(w).forEach(k => { scores[k] = (scores[k]||0) + w[k]; });
+  });
+
+  // Highest-scoring primary. On a tie, the core fork decides it: what do you
+  // actually want to sell? (Question 2). PRIMARY_ORDER is only the last resort.
+  const topScore = Math.max.apply(null, PRIMARY_ORDER.map(k => scores[k]));
+  const tied = PRIMARY_ORDER.filter(k => scores[k] === topScore);
+  let primary;
+  if(tied.length === 1){
+    primary = tied[0];
+  } else {
+    const sellW = (answers[1] !== null && answers[1] !== undefined)
+      ? questions[1].opts[answers[1]].w
+      : {};
+    let best = tied[0], bestW = -1;
+    tied.forEach(k => { const v = sellW[k] || 0; if(v > bestW){ bestW = v; best = k; } });
+    primary = (bestW > 0) ? best : tied[0];
+  }
+
+  let secondary = SECONDARY_ORDER[0];
+  SECONDARY_ORDER.forEach(k => { if(scores[k] > scores[secondary]) secondary = k; });
+
+  // If the top supporting resource duplicates the primary path's own next step,
+  // fall through to the next highest so the member gets two distinct things.
+  if(primary === 'CL' && secondary === 'CONVERT'){
+    const rest = SECONDARY_ORDER.filter(k => k !== 'CONVERT');
+    let alt = rest[0];
+    rest.forEach(k => { if(scores[k] > scores[alt]) alt = k; });
+    secondary = alt;
+  }
+
+  return { primary, secondary, scores };
+}
+
+function showResult(){
+  document.getElementById('q-container').innerHTML = '';
+  document.getElementById('progress-outer').classList.remove('show');
+
+  const { primary, secondary } = calculateResult();
+  const p = paths[primary];
+  const s = secondaries[secondary];
+
+  window.__currentResult = { primary, secondary, p, s };
+
+  document.getElementById('result-title').textContent = p.name;
+  document.getElementById('result-subtitle').textContent = p.subtitle || '';
+  document.getElementById('result-desc').textContent = p.desc;
+
+  const whyList = document.getElementById('why-list');
+  whyList.innerHTML = p.why.map(w => `
+    <li class="why-item">
+      <span class="why-spark">✦</span>
+      <span>${w}</span>
+    </li>
+  `).join('');
+
+  document.getElementById('primary-resource').innerHTML = `
+    <div class="resource-card primary">
+      <div class="resource-tag-row">
+        <div class="resource-tag">${p.resource.tag}</div>
+        <div class="resource-where">${p.resource.where}</div>
+      </div>
+      <div class="resource-name">${p.resource.name}</div>
+      <div class="resource-desc">${p.resource.desc}</div>
+    </div>
+  `;
+
+  document.getElementById('next-note').innerHTML = '✦ ' + (p.next || '');
+
+  document.getElementById('secondary-resource').innerHTML = `
+    <div class="resource-card">
+      <div class="resource-tag-row">
+        <div class="resource-tag">${s.tag}</div>
+        <div class="resource-where">${s.where}</div>
+      </div>
+      <div class="resource-name">${s.name}</div>
+      <div class="resource-desc">${s.desc}</div>
+    </div>
+  `;
+
+  document.getElementById('screen-result').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyResult(){
+  const r = window.__currentResult;
+  if (!r) return;
+
+  const strip = html => html.replace(/<[^>]*>/g,'');
+
+  const text = `MY EXECUTION PATH: ${r.p.name} (${r.p.subtitle || ''})
+
+WHY THIS PATH FITS ME:
+${r.p.why.map(w => '• ' + w).join('\n')}
+
+START HERE: ${r.p.resource.name}
+${r.p.resource.desc}
+
+THEN: ${strip(r.p.next || '')}
+
+SUPPORTING RESOURCE: ${r.s.name}
+${r.s.desc}`;
+
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+
+    const btn = document.getElementById('btn-copy-result');
+    const original = btn.textContent;
+    btn.textContent = '✦ Copied!';
+    setTimeout(() => { btn.textContent = original; }, 2000);
+  } catch(e) {
+    console.error('Copy failed:', e);
+  }
+}
+
+function resetQuiz(){
+  answers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('q-container').innerHTML = '';
+  document.getElementById('progress-outer').classList.remove('show');
+  document.getElementById('screen-intro').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
