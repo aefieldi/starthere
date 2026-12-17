@@ -720,7 +720,7 @@
   <div class="screen active" id="screen-intro">
     <div class="intro-eyebrow">✦ Your Start Here Diagnostic ✦</div>
     <h1 class="intro-title">Choose Your<br><em>Execution Path</em></h1>
-    <p class="intro-sub">Six questions. One personalized path. Instead of drowning in every classroom inside Spiritual Business Skool, you'll leave with the ONE thing to do first, based on where you actually are, what you actually want to sell, and how you're actually wired.</p>
+    <p class="intro-sub">Six questions. One personalized path. You've had your first win. Now, instead of opening every classroom at once, you'll leave with the ONE thing to do next, based on where you actually are, what you actually want to sell, and how you're actually wired.</p>
     <div class="intro-meta">
       <div class="intro-meta-item"><span>◷</span>Takes 4 minutes</div>
       <div class="intro-meta-item"><span>✦</span>6 questions</div>
@@ -760,11 +760,11 @@
     <div id="secondary-resource"></div>
 
     <div class="result-cta-row">
-      <a class="result-cta" href="https://www.skool.com/amanda" target="_blank">Go to Spiritual Business Skool →</a>
+      <a class="result-cta" href="https://www.skool.com/amanda" target="_blank">Post my result in the community →</a>
       <button class="result-copy" id="btn-copy-result" onclick="copyResult()">📋 Copy My Result</button>
       <button class="result-retake" onclick="resetQuiz()">← Retake the quiz</button>
     </div>
-    <div class="copy-toast" id="copy-toast">✦ Copied. Paste into your Day 3 Shiny Object prompt inside the Start Here mini course.</div>
+    <div class="copy-toast" id="copy-toast">✦ Copied. Now post it in the community and tag @Amanda for your next step.</div>
   </div>
 
   <div class="foot">
@@ -776,25 +776,29 @@
 
 <script>
 /* ============================================================
-   QUIZ DATA — updated for the current classroom lineup.
-   No pricing, no tier names anywhere in this file.
+   QUIZ DATA — Dec 17 2026: live classrooms only.
+   Taken AFTER the free trial (linked from onboarding lesson 8,
+   "Check In + What's Next?"). No prices. Premium classrooms are
+   marked "Premium" so Standard members know what the lock means.
 
    Primary paths (archetypes) → the classroom they open:
-     FB = The Foundation Builder → Launch Your Spiritual Skool Biz in 7 Days
-     AR = The Architect         → Claude Community Maxxing
+     FB = The Foundation Builder → Skool Launch Challenge
+     AR = The Architect         → 24/7 Spiritual Business Coach (offer session)
+                                  SWAP to the 1-Page Offer Agent when it ships
      LH = The Lighthouse        → Visibility by Design Challenge
-     CL = The Closer            → Binge Bank
+     CL = The Closer            → The Audit Method (Premium)
      AL = The Alchemist         → AI Marketing Treasure Chest
      HS = The Host              → Create Your Own Infinite Challenge
-     AM = The Amplifier         → Ads By Design
+     AM = The Amplifier         → Ads By Design (Premium)
 
    Supporting resources (flags):
-     ALIGN    = Human Design x Kabbalah for Business + CEO Oracle GPT
-     SYSTEM   = AI DM Assistant & Growth Lab
-     POSITION = Skool Glow Up Gem Jar + Find Your Online Persona
-     CONVERT  = 5 Day Client Challenge
-     EYES     = 60-Minute 1:1 Strategy Audit
-     TOOLS    = Premium Skills Treasure Chest + Q&A Replay Vault
+     ALIGN    = Human Design x Kabbalistic Astrology
+     SYSTEM   = 2nd Brain + CEO Command Center → AI Dream Team (Premium)
+     POSITION = Skool Glow Up Gems
+     EYES     = 1:1 Strategy Audit
+     TOOLS    = Premium Skills Treasure Chest + Premium Q&A Vault (Premium)
+   Removed (draft classrooms): Claude Community Maxxing, Binge Bank,
+   5 Day Client Challenge, AI DM Assistant, CEO Oracle GPT, Online Persona.
 ============================================================ */
 
 const questions = [
@@ -811,16 +815,16 @@ const questions = [
     q: "What do you actually want to sell in the next 90 days?",
     opts: [
       { t: "A recurring membership",                              w: { HS: 3, LH: 1 } },
-      { t: "High-ticket 1:1 or done-with-you",                    w: { CL: 4, CONVERT: 2 } },
+      { t: "High-ticket 1:1 or done-with-you",                    w: { CL: 4, EYES: 2 } },
       { t: "Mini offers and digital products",                    w: { AL: 3, AR: 1 } },
-      { t: "An AI product I haven't built yet (or I'm still figuring it out)", w: { AR: 4, FB: 1 } }
+      { t: "I don't have a clear offer yet",                      w: { AR: 4, FB: 1 } }
     ]
   },
   {
     q: "What's the bottleneck that's actually stopping you?",
     opts: [
       { t: "Nobody knows I exist. I need eyeballs",               w: { LH: 4 } },
-      { t: "People see me but don't buy. I need a better offer",  w: { CL: 2, AL: 2, EYES: 2 } },
+      { t: "People see me but don't buy. I need a better offer",  w: { AR: 2, CL: 2, EYES: 2 } },
       { t: "I don't have the foundation built yet",               w: { FB: 3, AR: 1 } },
       { t: "I'm doing all the things and nothing feels aligned",  w: { ALIGN: 4 } }
     ]
@@ -829,7 +833,7 @@ const questions = [
     q: "How are people finding you right now?",
     opts: [
       { t: "Organic content, and it's actually working",          w: { LH: 1, AM: 2, TOOLS: 2 } },
-      { t: "Mostly word of mouth and my DMs",                     w: { SYSTEM: 3, CL: 1 } },
+      { t: "Mostly word of mouth and my DMs",                     w: { CL: 2, SYSTEM: 2 } },
       { t: "Skool's discovery and Growth Boost are sending people my way", w: { POSITION: 3, HS: 1 } },
       { t: "Honestly, they're not. I'm starting from scratch",    w: { FB: 2, LH: 2 } }
     ]
@@ -837,8 +841,8 @@ const questions = [
   {
     q: "How do you feel about showing up on content?",
     opts: [
-      { t: "I love it, I just need a repeatable system",          w: { LH: 2, SYSTEM: 1 } },
-      { t: "I'll do it, but I need it to be efficient",           w: { AL: 1, SYSTEM: 2, TOOLS: 2 } },
+      { t: "I love it, I just need a repeatable system",          w: { LH: 2, SYSTEM: 2 } },
+      { t: "I'll do it, but I need it to be efficient",           w: { AL: 1, SYSTEM: 3, TOOLS: 1 } },
       { t: "I'd rather pay for traffic than post every day",      w: { AM: 4 } },
       { t: "I want to show up in a way that actually feels like me", w: { ALIGN: 4 } }
     ]
@@ -847,8 +851,8 @@ const questions = [
     q: "If you could only pick ONE win in the next 30 days, it would be:",
     opts: [
       { t: "My first (or next) paying member inside my Skool",    w: { HS: 2, LH: 2 } },
-      { t: "My next high-ticket client signed",                   w: { CL: 3, CONVERT: 3 } },
-      { t: "A finished offer or asset I can actually sell",       w: { AL: 3, AR: 1 } },
+      { t: "My next high-ticket client signed",                   w: { CL: 4, EYES: 1 } },
+      { t: "A clear offer I can actually sell",                   w: { AR: 3, AL: 1 } },
       { t: "Finally having my foundation set up and ready to grow", w: { FB: 3 } }
     ]
   }
@@ -865,38 +869,38 @@ const paths = {
     desc: "You don't have your Skool set up yet, or the foundation feels wobbly enough that everything you build on top of it wobbles too. Seven days, a clear order of operations, and you go from no community to launched. You're not behind. You're at the beginning, which is the only place anyone has ever started.",
     why: [
       "7 days from zero to launched. Specific, sequenced, ship-able, not another vague 'build your business' course.",
-      "You're getting your foundation built rather than getting thrown straight into content for a community that doesn't exist yet.",
-      "Templates are included for every step, so you're customizing instead of staring at a blank page."
+      "You get your foundation built before you pour content into a community that doesn't exist yet.",
+      "Every day has the template for the part that usually stalls people, so you're customizing instead of staring at a blank page."
     ],
     resource: {
       tag: "7-day challenge",
       where: "Classroom",
-      name: "Launch Your Spiritual Skool Biz in 7 Days",
-      desc: "A 7-day step-by-step launch system that takes you from no Skool (or a quiet one you want to relaunch) to a community that's live, set up, and ready to fill. It walks you through exactly what to do each day, with templates for the parts that usually stall people."
+      name: "Skool Launch Challenge",
+      desc: "A 7-day step-by-step launch that takes you from no Skool (or a quiet one you want to relaunch) to a community that's live, set up and ready to fill."
     },
-    next: "Once your Skool is live, the <strong>Visibility by Design Challenge</strong> is your natural next move. Launch, then fill."
+    next: "Once your Skool is live, the <strong>Visibility by Design Challenge</strong> is your next move. Launch, then fill."
   },
   AR: {
     name: "The Architect",
     subtitle: "The Build-The-Offer Path",
-    desc: "You want to sell something you haven't made yet, or you're still deciding what it even is. You don't need more theory, you need to go end to end on one thing and come out the other side with something real. Ninety minutes, start to finish, ideate to promote.",
+    desc: "You're stuck at 'what do I actually sell'. That's a build problem, not a marketing problem, and nothing downstream works until it's answered. No more content, no more courses. One clear offer first.",
     why: [
-      "You're stuck at 'what do I actually sell', which is a build problem, not a marketing problem. Nothing downstream works until this is answered.",
-      "Claude Community Maxxing is the full arc in one sitting: ideate it, create it, deliver it, promote it. You're not left holding a strategy and no asset.",
-      "Once you've built one, the pattern repeats. This is the skill, not the single product."
+      "Every other path assumes you have something to sell. You don't yet, so this comes first.",
+      "Your 24/7 Spiritual Business Coach already knows your business from your first session. Ask it to build your offer with you, one question at a time.",
+      "Post your one-line offer in the community and I'll tell you if it lands. Then take this quiz again: your path moves once your offer exists."
     ],
     resource: {
-      tag: "90-minute workshop",
+      tag: "Your offer, built",
       where: "Classroom",
-      name: "Claude Community Maxxing",
-      desc: "The big-picture overview of exactly how to ideate, create, deliver and promote your first or next AI digital product using Claude. 90 minutes, start to finish. This is the one Amanda built after validating her positioning with ads, because what people kept asking for was Claude for communities."
+      name: "24/7 Spiritual Business Coach",
+      desc: "Open your coach and say: \"Help me build my offer. Ask me one question at a time.\" Walk out with who it's for, the result it gets, how you deliver it and your one-sentence I HELP statement."
     },
-    next: "Once your offer exists, come back and take this quiz again. Your bottleneck will have moved, and your path should move with it."
+    next: "Post your I HELP statement in the community and tag @Amanda. That one sentence is what every other path sells."
   },
   LH: {
     name: "The Lighthouse",
     subtitle: "The Visibility by Design Path",
-    desc: "You already have (or are close to having) the foundation. What you need now is sustainable, soul-aligned visibility that actually fills your community. No hustle, no burnout, no generic content hamster wheel. You become the role model, and you play the same game you're asking your members to play.",
+    desc: "You already have (or are close to having) the foundation. What you need now is sustainable, soul-aligned visibility that actually fills your community. No hustle, no burnout, no generic content hamster wheel.",
     why: [
       "Your bottleneck is being seen, not convincing. VBD is built to solve exactly that across every channel you're on.",
       "It's a daily habit, not a launch you recover from. You don't rise to your goals, you fall to the level of your systems.",
@@ -906,75 +910,75 @@ const paths = {
       tag: "28-day challenge",
       where: "Classroom",
       name: "Visibility by Design Challenge",
-      desc: "28 days of daily marketing and visibility so you can make sales in alignment with your design. Covers Instagram, YouTube, TikTok and Skool, with a pile of artifacts and resources inside to make each day faster. Submit your tracker every day and you're entered to win."
+      desc: "28 days of daily marketing and visibility so you can make sales in alignment with your design. Instagram, YouTube, TikTok and Skool, with the gems inside to make each day faster."
     },
-    next: "Submit your tracker daily. It's the accountability mechanism, and it's also how you get entered in the contest."
+    next: "Submit your tracker daily. It's your accountability, and it's how the community sees you showing up."
   },
   CL: {
     name: "The Closer",
     subtitle: "The High-Ticket Path",
-    desc: "You want high-ticket clients, not a thousand-person audience. But before anyone books, they need to understand the offer, trust your voice, and have their objections answered before they ever get on a call with you. That's what your Binge Bank does, and it's the thing most people selling high ticket are missing.",
+    desc: "You want high-ticket clients, not a thousand-person audience. The fastest way to get them is a paid audit: people pay to get on a call with you, you give them the plan, and most of them want help doing it.",
     why: [
-      "13 prompts, about 30 minutes, and you walk out with a high-ticket one-page offer document you can actually use.",
-      "Then you map that document into a 5-part video sales letter: the first five videos in your community and on your YouTube channel that pre-sell the offer and pre-answer objections.",
-      "It means your sales conversations start warm. You're not convincing on the call, you're confirming."
+      "A paid audit replaces the free discovery call. The people who book have already decided you're worth paying.",
+      "It's the method behind my own audits, from the offer to the sales call to what you deliver after.",
+      "Your sales conversations start warm. You're not convincing on the call, you're confirming."
     ],
     resource: {
-      tag: "13 prompts",
-      where: "Classroom",
-      name: "Binge Bank",
-      desc: "A series of prompts that walk you through creating your high-ticket one-page offer document, then turning that document and the conversation behind it into your 5-part video sales letter. Those five videos live in your community and on your YouTube channel, pre-selling your offer and moving people toward booking a call."
+      tag: "10 lessons",
+      where: "Classroom · Premium",
+      name: "The Audit Method",
+      desc: "Build your own paid strategy audit, sell it, deliver it and turn it into long-term clients. Ten lessons, each with one piece of homework."
     },
-    next: "When the Binge Bank is built and you're ready to convert, the <strong>5 Day Client Challenge</strong> is the finite challenge that signs them."
+    next: "Do one lesson, post the homework card in the community, then the next. Don't binge it."
   },
   AL: {
     name: "The Alchemist",
     subtitle: "The Plug-and-Play Tools Path",
-    desc: "You don't need more strategy, you need finished, branded, ready-to-use assets you can deploy this week. Lead magnets, client tools, mini offers, classroom content. Your leverage point is speed-to-asset, and the Treasure Chest is built for exactly that.",
+    desc: "You don't need more strategy, you need finished, branded, ready-to-use assets you can put out this week. Lead magnets, client tools, mini offers, classroom content.",
     why: [
       "You want to ship finished things fast, not sit in planning for another month.",
-      "Mini offers and digital products are your sweet spot, and the Treasure Chest gives you 36+ plug-and-play artifacts and skills you can brand as your own.",
-      "These are the single best thing Amanda has used to grow her own community, because they get you cheaper signups than almost anything else."
+      "Mini offers and digital products are your sweet spot, and the Treasure Chest gives you 36+ plug-and-play gems you can brand as your own.",
+      "These are the single best thing I've used to grow my own community. They get cheaper signups than almost anything else."
     ],
     resource: {
-      tag: "36+ artifacts",
+      tag: "36+ gems",
       where: "Classroom",
       name: "AI Marketing Treasure Chest",
-      desc: "36+ done-for-you interactive artifacts and skills you can host inside your own Skool, use on yourself, use with clients, or run as lead magnets and mini offers. Each one has its own module with a tutorial. Don't download all 36 at once. Install one, promote it, master it, then add the next."
+      desc: "36+ done-for-you interactive gems and skills you can host in your own Skool, use with clients, or run as lead magnets and mini offers. Install one, promote it, master it, then add the next."
     },
-    next: "One artifact solves one clear problem for one specific person. That specificity is the whole reason it converts."
+    next: "One gem solves one clear problem for one specific person. That specificity is why it converts."
   },
   HS: {
     name: "The Host",
     subtitle: "The Membership Growth Path",
-    desc: "You're selling a membership, which means you're not just selling someone on joining. You're selling them on taking the action that gets them a result, month after month. That's an infinite game, and it needs an infinite mechanism. Build it once and it keeps working.",
+    desc: "You're selling a membership, which means you're not just selling someone on joining. You're selling them on taking the action that gets them a result, month after month. That needs a mechanism you build once.",
     why: [
-      "A membership is a monthly bill, so you have to consistently help people move toward where they want to go, not just get them in the door.",
-      "You create the infinite challenge once. It keeps adding value, acts as a re-engagement mechanism, and makes your message actually land.",
+      "A membership is a monthly bill, so you have to keep moving people toward where they want to go, not just get them in the door.",
+      "You build the infinite challenge once. It keeps adding value and brings quiet members back.",
       "You're not building a new challenge every month. That's the whole beauty of it."
     ],
     resource: {
       tag: "Build once, runs forever",
       where: "Classroom",
       name: "Create Your Own Infinite Challenge",
-      desc: "The best in-Skool way to grow a membership. It walks you through the infinite challenge you can run inside your own community, one you build a single time that keeps onboarding, re-engaging, and delivering results on repeat."
+      desc: "The infinite challenge you run inside your own community: built a single time, it keeps onboarding, re-engaging and delivering results on repeat."
     },
-    next: "Pair it with the <strong>Visibility by Design Challenge</strong>. The infinite challenge retains them, visibility is what fills it."
+    next: "Pair it with the <strong>Visibility by Design Challenge</strong>. The infinite challenge keeps them, visibility fills it."
   },
   AM: {
     name: "The Amplifier",
     subtitle: "The Paid Traffic Path",
-    desc: "You have an offer that works and a community that's alive. You're past the point where the constraint is 'what do I sell' and squarely at 'how do I get more of the right people in front of it, every single day, without posting my way there.' That's a paid traffic problem, and it has a paid traffic answer.",
+    desc: "You have an offer that works and a community that's alive. Your constraint isn't 'what do I sell', it's 'how do I get more of the right people in front of it every day without posting my way there.' That's a paid traffic problem.",
     why: [
-      "You'd rather buy qualified attention than manufacture it daily, and at your stage that's the correct trade.",
-      "Ads work when the offer already converts. Yours does, so you're not paying to find out whether it does.",
-      "Daily qualified traffic to your offers means your growth stops depending on whether you felt like posting."
+      "You'd rather buy qualified attention than manufacture it daily, and at your stage that's the right trade.",
+      "Ads work when the offer already converts. Yours does, so you're not paying to find out.",
+      "Daily qualified traffic means your growth stops depending on whether you felt like posting."
     ],
     resource: {
       tag: "Paid traffic system",
-      where: "Classroom",
+      where: "Classroom · Premium",
       name: "Ads By Design",
-      desc: "For when you're ready to start sending paid, qualified traffic to your offers daily. This is the system behind how Amanda gets more than half her own growth from paid social."
+      desc: "For when you're ready to send paid, qualified traffic to your offers daily. This is the system behind how I've grown with paid social."
     },
     next: "Ads amplify what already works. If your offer isn't converting organically yet, fix that first, then come back here."
   }
@@ -988,43 +992,37 @@ const secondaries = {
   ALIGN: {
     tag: "Alignment layer",
     where: "Classroom",
-    name: "Human Design x Kabbalah for Business + CEO Oracle GPT",
-    desc: "Every Human Design and Kabbalistic astrology resource in one place: videos, templates, trainings, workbooks. And CEO Oracle GPT, where you plug in your full chart and get personalized, real-time business strategy on every decision. Because strategy without alignment is just hustle in a prettier outfit, and it burns you out the same way."
+    name: "Human Design x Kabbalistic Astrology",
+    desc: "Every Human Design and Kabbalistic astrology resource in one place: videos, templates and workbooks. Because strategy without alignment is just hustle in a prettier outfit, and it burns you out the same way."
   },
   SYSTEM: {
-    tag: "Execution layer",
-    where: "Bonus resource",
-    name: "AI DM Assistant & Growth Lab",
-    desc: "A custom GPT trained on the sales trainings, frameworks and language that have actually worked. You tell it what the person said, and it gives you one to three options for what to say next to qualify them and move them toward a call, if they're qualified. If you're selling high ticket, you're spending time in the DMs. This is how you spend less of it."
+    tag: "Systems layer",
+    where: "Classroom · Premium",
+    name: "2nd Brain + CEO Command Center → AI Dream Team",
+    desc: "Your Second Brain holds your calls, ideas and numbers in one place, and your Command Center shows you what to do today. Then the AI Dream Team takes over the tasks you do more than once: ideas, hooks, scripts, DMs."
   },
   POSITION: {
     tag: "Positioning layer",
     where: "Classroom",
-    name: "Skool Glow Up Gem Jar + Find Your Online Persona",
-    desc: "All the Skool templates, trainings and resources for engagement and positioning, and for maximizing your chances with Growth Boost. Skool is literally running ads to grow our communities, but for that to pop off for you, your positioning has to be nailed. Find Your Online Persona uses your Human Design to pin down what your audience actually wants to hear from you and how you shine."
-  },
-  CONVERT: {
-    tag: "Conversion engine",
-    where: "Classroom",
-    name: "5 Day Client Challenge",
-    desc: "A finite challenge with a clear beginning, middle and end that solves one specific problem and reveals the next level of problems your high-ticket offer solves. Includes a custom GPT and all the templates. Instead of a sales call or a webinar, you're getting paid to serve someone deeply over five days, which positions you as the teacher and guide before you ever make an offer."
+    name: "Skool Glow Up Gems",
+    desc: "The Skool templates, trainings and gems for engagement and positioning, and for getting the most out of Growth Boost. Skool runs ads to grow our communities, but your positioning has to be nailed for that to pop off for you."
   },
   EYES: {
     tag: "Outside perspective",
-    where: "Book a call",
-    name: "60-Minute 1:1 Strategy Audit",
-    desc: "For when you want someone to look over everything you're doing and tell you the next one to three steps to hit your next level of scale. You walk away with your own custom strategy audit document with everything mapped out. Amanda only does a couple of these every couple of weeks and they go deep."
+    where: "Classroom",
+    name: "1:1 Strategy Audit",
+    desc: "For when you want me to look over everything you're doing and tell you the next one to three steps to your next level. You walk away with your own strategy audit page with everything mapped out. Limited availability."
   },
   TOOLS: {
     tag: "Leverage layer",
-    where: "Classroom",
-    name: "Premium Skills Treasure Chest + Q&A Replay Vault",
-    desc: "Skills, artifacts, templates, build-your-own tools, trackers and dashboards, all in one place. Plus the Q&A Replay Vault, where you submit your question and watch it answered on the call, with every replay stored for you. This is the leverage layer for when you're already executing and want to execute faster."
+    where: "Classroom · Premium",
+    name: "Premium Skills Treasure Chest + Premium Q&A Vault",
+    desc: "Skills, gems, templates, trackers and dashboards in one place. Plus the Q&A Vault: submit your question, get it answered on the call, and every replay is stored for you."
   }
 };
 
 /* Tie-break order when two supporting flags score the same */
-const SECONDARY_ORDER = ['ALIGN','CONVERT','POSITION','SYSTEM','EYES','TOOLS'];
+const SECONDARY_ORDER = ['ALIGN','SYSTEM','POSITION','EYES','TOOLS'];
 const PRIMARY_ORDER   = ['FB','AR','LH','CL','AL','HS','AM'];
 
 /* ============================================================
@@ -1166,10 +1164,10 @@ function calculateResult(){
   let secondary = SECONDARY_ORDER[0];
   SECONDARY_ORDER.forEach(k => { if(scores[k] > scores[secondary]) secondary = k; });
 
-  // If the top supporting resource duplicates the primary path's own next step,
+  // Avoid pointing a Closer at the audit twice in a row: if EYES wins for CL,
   // fall through to the next highest so the member gets two distinct things.
-  if(primary === 'CL' && secondary === 'CONVERT'){
-    const rest = SECONDARY_ORDER.filter(k => k !== 'CONVERT');
+  if(primary === 'CL' && secondary === 'EYES'){
+    const rest = SECONDARY_ORDER.filter(k => k !== 'EYES');
     let alt = rest[0];
     rest.forEach(k => { if(scores[k] > scores[alt]) alt = k; });
     secondary = alt;
@@ -1245,7 +1243,9 @@ ${r.p.resource.desc}
 THEN: ${strip(r.p.next || '')}
 
 SUPPORTING RESOURCE: ${r.s.name}
-${r.s.desc}`;
+${r.s.desc}
+
+@Amanda here's my path. What's my next step?`;
 
   try {
     const ta = document.createElement('textarea');
